@@ -18,8 +18,9 @@ export function PromiseSection() {
   return (
     <section
       id="promise"
-      className="bg-[var(--color-fresh-cream)] py-14 overflow-hidden w-full"
+      className="relative py-14 overflow-hidden w-full"
     >
+      <div className="absolute top-0 left-0 h-full w-full bg-gradient-to-t from-amber-600/50 rounded-tl-full" />
       <div className="container-fresh px-4 md:px-6">
         <div className="flex flex-col gap-16">
 
@@ -60,12 +61,12 @@ export function PromiseSection() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.15 }}
               >
-                <button className="btn-outline text-sm inline-flex items-center gap-2">
+                <button className="rounded-full px-3 py-2 border border-black hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer text-sm inline-flex items-center gap-2">
                   Track Order <ArrowUpRight className="w-4 h-4" />
                 </button>
                 <Link
                   href="#products"
-                  className="btn-primary text-sm inline-flex items-center gap-2"
+                  className="rounded-full px-3 py-2 transition-colors duration-200 cursor-pointer border border-amber-500 hover:border-amber-600 text-white bg-amber-500 hover:bg-amber-600 text-sm inline-flex items-center gap-2"
                 >
                   Shop Now <ArrowUpRight className="w-4 h-4" />
                 </Link>
@@ -101,7 +102,7 @@ export function PromiseSection() {
                   transition={{ duration: 0.55, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {/* Rating Header */}
-                  <div className="flex items-center justify-between pb-4 border-2 border-black/10 rounded-t-2xl p-5 bg-white border-b-0 mb-[-1px]">
+                  <div className="flex items-center justify-between pb-4 border-b-2 border-black/10 rounded-t-2xl p-5 bg-gradient-to-t from-white via-white to-white/20 z-1 border-b-0 mb-[-1px]">
                     <div className="flex items-center gap-2">
                       <div className="flex">
                         <span className="inline-flex items-center">

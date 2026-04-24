@@ -1,0 +1,198 @@
+'use client'
+import React, { useState, useRef, useEffect } from 'react';
+import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
+
+interface Planet {
+    id: number;
+    img: string;
+    title: string;
+    desc?: string;
+    angle: number;
+}
+
+const items: Planet[] = [
+    { id: 1, img: '/images/products/ad-1.webp', title: 'Neptune', desc: 'The Red Planet', angle: 0 },
+    { id: 2, img: '/images/products/ad-5.webp', title: 'Uranus', desc: 'The Giant Planet', angle: 45 },
+    { id: 3, img: '/images/products/ad-3.webp', title: 'Saturn', desc: 'The Ringed Planet', angle: 90 },
+    { id: 4, img: '/images/products/ad-7.webp', title: 'Jupiter', desc: 'The Windy Planet', angle: 135 },
+    { id: 5, img: '/images/products/ad-2.avif', title: 'Mars', desc: 'The Hottest Planet', angle: 180 },
+    { id: 6, img: '/images/products/ad-6.webp', title: 'Earth', desc: 'The Closest Planet', angle: 270 },
+    { id: 7, img: '/images/products/ad-4.avif', title: 'Venus', desc: 'The Hottest Planet', angle: 225 },
+    { id: 8, img: '/images/products/ad-8.jpeg', title: 'Mercury', desc: 'The Blue Planet', angle: 315 },
+];
+
+const Circle = () => {
+    const [activeId, setActiveId] = useState<number | null>(null);
+    const [hoverId, setHoverId] = useState<number | null>(null);
+    const [isLighthouseMode, setIsLighthouseMode] = useState(false);
+    const [hasFallen, setHasFallen] = useState(false);
+
+    const dragX = useMotionValue(0);
+    const dragY = useMotionValue(0);
+    const sectionRef = useRef<HTMLElement>(null);
+
+    // Visual Constants
+    const ORBIT_RADIUS = 300;
+    const ACTIVATION_THRESHOLD = 80;
+
+    // Derived state for the center content
+    const displayedId = hoverId || activeId;
+    const currentContent = items.find(item => item.id === displayedId) || {
+        img: '/images/products/placeholder.png',
+        title: 'The System',
+        desc: 'Drag to explore'
+    };
+
+    const handleDrag = () => {
+        const x = dragX.get();
+        const y = dragY.get();
+        const distance = Math.hypot(x, y);
+
+        // Once elements have fallen, they stay fallen
+        if (distance > ACTIVATION_THRESHOLD && !hasFallen) {
+            setIsLighthouseMode(true);
+            setHasFallen(true);
+        }
+    };
+
+    // Reset position when component unmounts
+    useEffect(() => {
+        return () => {
+            dragX.set(0);
+            dragY.set(0);
+        };
+    }, [dragX, dragY]);
+
+    return (
+        <section
+            ref={sectionRef}
+            className='relative min-h-screen flex items-center justify-center overflow-visible py-45'
+        >
+            {/* CIRCLE */}
+            <motion.div
+                drag
+                style={{ x: dragX, y: dragY, backgroundImage: `url(${currentContent.img})` }}
+                dragConstraints={{ left: -200, right: 200, top: -200, bottom: 200 }}
+                dragElastic={0.1}
+                dragMomentum={false}
+                onDrag={handleDrag}
+                whileDrag={{ scale: 1.05 }}
+                dragTransition={{
+                    power: 0.2,
+                    timeConstant: 200, 
+                    modifyTarget: (target) => Math.round(target)
+                }}
+                className='relative w-96 h-96 rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing hover:shadow-[0_0_40px_rgba(0,0,0,0.5)] bg-cover bg-center transition-all duration-300'
+            >
+                <div
+                    className='text-center p-6 pointer-events-none select-none bg-radial from-black/70 to-transparent w-full h-full flex flex-col items-center justify-center transition-all duration-300 rounded-full'
+                >
+                    <AnimatePresence mode='wait'>
+                        <motion.div
+                            key={currentContent.title}
+                            initial={{ opacity: 0, y: 5 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -5 }}
+                        >
+                            <div className=''>
+                                <h2 className='text-lg font-black text-amber-500 uppercase tracking-[0.2em]'>
+                                    {currentContent.title}
+                                </h2>
+                                <p className='text-md text-amber-500/80 mt-2'>
+                                    {currentContent.desc}
+                                </p>
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
+                </div>
+
+                {/* ORBITAL MODE (Only shows before elements fall) */}
+                <AnimatePresence>
+                    {!isLighthouseMode && (
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 1.1 }}
+                            className='absolute inset-0 pointer-events-none'
+                        >
+                            {items.map((item) => (
+                                <div
+                                    key={item.id}
+                                    className='absolute left-1/2 top-1/2 bg-cover bg-center rounded-full'
+                                    style={{
+                                        transform: `translate(-50%, -50%) rotate(${item.angle}deg) translateY(-${ORBIT_RADIUS}px)`, backgroundImage: `url(${item.img})`
+                                    }}
+                                >
+                                    <motion.button
+                                        onMouseEnter={() => setHoverId(item.id)}
+                                        onMouseLeave={() => setHoverId(null)}
+                                        onClick={() => setActiveId(item.id)}
+                                        className={`pointer-events-auto h-34 w-34 rounded-full flex items-center justify-center transition-colors shadow-xl cursor-pointer group`}
+                                    >
+                                        <span className='opacity-0 group-hover:opacity-100 group-hover:bg-radial from-black/70 to-transparent group-hover:backdrop-blur-[1px] h-full w-full rounded-full flex items-center justify-center text-[12px] text-amber-600 tracking-wider font-bold uppercase transition-opacity duration-300'>{item.title}</span>
+                                    </motion.button>
+                                </div>
+                            ))}
+                        </motion.div>
+                    )}
+                </AnimatePresence>
+            </motion.div>
+
+            {/* Beams - Elements fixed at the bottom once fallen */}
+            <AnimatePresence>
+                {isLighthouseMode && hasFallen && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 20 }}
+                        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                        className='absolute bottom-0 left-0 right-0 flex justify-center items-end pb-12 gap-4 pointer-events-none'
+                    >
+                        {items.map((item, index) => {
+
+                            return (
+                                <motion.div
+                                    key={`beam-${item.id}`}
+                                    initial={{ y: 100, opacity: 0 }}
+                                    animate={{ y: 0, opacity: 1 }}
+                                    exit={{ y: 100, opacity: 0 }}
+                                    transition={{
+                                        type: 'spring',
+                                        stiffness: 120,
+                                        damping: 14,
+                                        delay: index * 0.05
+                                    }}
+                                    className='relative text-center'
+                                >
+
+                                    <motion.div
+                                        whileHover={{ y: -10, scale: 1.05 }}
+                                        onMouseEnter={() => setHoverId(item.id)}
+                                        onMouseLeave={() => setHoverId(null)}
+                                        onClick={() => setActiveId(item.id)}
+                                        style={{ backgroundImage: `url(${item.img})` }}
+                                        className='relative bg-cover bg-center rounded-t-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]'
+                                    >
+                                        <motion.button
+                                            className={`pointer-events-auto w-34 h-42 rounded-t-full transition-all cursor-pointer flex flex-col items-center justify-end pb-6
+                                            ${activeId === item.id
+                                                    ? 'bg-black/70 shadow-[0_0_30px_rgba(0,0,0,0.4)] border-t-2 border-black/50'
+                                                    : 'hover:bg-black/50 border-t-2 border-transparent'}`}
+                                        >
+                                        </motion.button>
+                                    </motion.div>
+                                    <p className='text-[10px] text-amber-950/90'>
+                                        <span className={`text-[10px] font-bold uppercase text-amber-600 ${activeId === item.id ? 'tracking-wider' : 'tracking-tighter'} `}>{item.title}</span> <br />
+                                        {item.desc}
+                                    </p>
+                                </motion.div>
+                            );
+                        })}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </section>
+    );
+};
+
+export default Circle;

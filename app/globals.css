@@ -164,7 +164,20 @@ body {
 .hero-bg {
   background: var(--color-fresh-cream);
   }
-  
+
+  .watermark {
+    font-size: clamp(8rem, 20vw, 18rem);
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.05em;
+    user-select: none;
+    pointer-events: none;
+    -webkit-text-stroke: #192928 1px;
+    text-shadow: none;
+    opacity: 0.1;
+    }
+
   .hero-text-overlay {
     font-size: clamp(5rem, 15vw, 14rem);
     font-family: var(--font-display);

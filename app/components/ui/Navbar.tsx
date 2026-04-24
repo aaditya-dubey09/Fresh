@@ -23,18 +23,12 @@ const NAV_LINKS = [
 const LANGUAGES = ["eng", "हिन्दी", "français", "español", "italiano", "Deutsch"];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [language, setLanguage] = useState("eng");
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const cartItemCount = useCartStore((state) => state.getTotalItems());
 
   // 4520px is the scroll position where the hero canvas animation ends and the hero section almost completes, so we start the navbar transition around there.
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 4520);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
@@ -48,10 +42,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-          ? "bg-amber-500/50 backdrop-blur-2xl"
-          : "bg-transparent"
-          }`}
+        className={`absolute inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 `}
       >
         <nav className="container-fresh flex items-center justify-between h-16">
           {/* Logo */}
@@ -104,12 +95,12 @@ export function Navbar() {
           </div>
 
           {/* Center Nav Links — desktop only */}
-          <ul className={`hidden md:flex items-center gap-6 ${isScrolled ? "bg-transparent" : "bg-white shadow-lg"} rounded-full pr-1 pl-4 py-1`}>
+          <ul className={`hidden md:flex items-center gap-6 bg-white shadow-lg rounded-full pr-1 pl-4 py-1`}>
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className={`${isScrolled ? 'text-md text-white' : 'text-sm'} font-medium transition-colors duration-300 ${link.label === "Contact Us" ? "text-white hover:bg-orange-400" : "text-black/90 hover:text-[var(--color-fresh-orange)]"
+                  className={`text-sm font-medium transition-colors duration-300 ${link.label === "Contact Us" ? "text-white hover:bg-orange-400" : "text-black/90 hover:text-[var(--color-fresh-orange)]"
                     } ${link.label === "Contact Us" ? "hidden md:inline-flex items-center gap-2 bg-[var(--color-fresh-orange)] p-2 text-sm rounded-full" : ""}`}
                 >
                   {link.label === 'Contact Us' ? (
@@ -129,10 +120,7 @@ export function Navbar() {
 
             {/* Cart */}
             <button
-              className={`relative pr-2 py-0.5 text-sm rounded-full transition-colors inline-flex gap-1 items-center bg-amber-400 text-gray-900 cursor-pointer ${isScrolled
-                ? "hover:bg-amber-400/60"
-                : "hover:bg-amber-400"
-                }`}
+              className={`relative pr-2 py-0.5 text-sm rounded-full transition-colors inline-flex gap-1 items-center bg-amber-400 text-gray-900 cursor-pointer hover:bg-amber-400`}
               aria-label={`Cart with ${cartItemCount} items`}
             >
               <span className="relative bg-gray-800 p-2 rounded-full">
@@ -148,10 +136,7 @@ export function Navbar() {
 
             {/* Wishlist */}
             <button
-              className={`p-1.5 rounded-full transition-colors hidden md:block cursor-pointer ${isScrolled
-                ? "text-gray-700 hover:bg-gray-100"
-                : "text-white hover:bg-white/10"
-                }`}
+              className={`p-1.5 rounded-full transition-colors hidden md:block cursor-pointer text-white hover:bg-white/10`}
               aria-label="Wishlist"
             >
               <Heart className="w-5 h-5" color="black" />
@@ -159,10 +144,7 @@ export function Navbar() {
 
             {/* User */}
             <button
-              className={`p-1.5 rounded-full transition-colors hidden md:block cursor-pointer ${isScrolled
-                ? "text-gray-700 hover:bg-gray-100"
-                : "text-white hover:bg-white/10"
-                }`}
+              className={`p-1.5 rounded-full transition-colors hidden md:block cursor-pointer text-white hover:bg-white/10`}
               aria-label="User account"
             >
               <User className="w-5 h-5" color="black" />
@@ -171,10 +153,7 @@ export function Navbar() {
             {/* Hamburger — mobile */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`md:hidden p-1.5 rounded-full transition-colors cursor-pointer ${isScrolled
-                ? "text-gray-700 hover:bg-gray-100"
-                : "text-white hover:bg-white/10"
-                }`}
+              className={`md:hidden p-1.5 rounded-full transition-colors cursor-pointer text-white hover:bg-white/10`}
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >

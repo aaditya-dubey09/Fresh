@@ -9,7 +9,7 @@ const DISPLAYED_PRODUCTS = PRODUCTS.slice(0, 3);
 
 export function ProductsSection() {
   return (
-    <section id="products" className="relative bg-[var(--color-fresh-cream)] overflow-hidden">
+    <section id="products" className="relative overflow-hidden">
       {/* ── Section header ── */}
       <div className="container-fresh pt-20">
         <motion.div
