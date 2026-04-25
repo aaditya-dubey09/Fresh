@@ -22,7 +22,8 @@ const Circle = () => {
     const currentContent = items.find(item => item.id === displayedId) || {
         img: '/images/products/placeholder.png',
         title: 'Explore',
-        desc: 'Drag the circle to discover more'
+        desc: 'Drag the circle to discover more',
+        price: ''
     };
 
     const handleDrag = () => {
