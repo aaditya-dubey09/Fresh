@@ -28,6 +28,11 @@ export const metadata: Metadata = {
     description: "Premium fresh fruits delivered to your door daily.",
     type: "website",
   },
+  icons: {
+    icon: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+    shortcut: '/favicon-16x16.png',
+  },
 };
 
 export default function RootLayout({

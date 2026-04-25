@@ -11,6 +11,7 @@ import Link from "next/link";
 import { Heart, User, Menu, X, ChevronDown, ArrowUpRight, GlobeIcon, ShoppingBag } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCartStore } from "@/lib/stores/cartStore";
+import Image from "next/image";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -52,13 +53,21 @@ export function Navbar() {
       <header
         className={`${isScrolled ? 'absolute' : 'fixed'} inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 `}
       >
-        <nav className="container-fresh flex items-center justify-between h-16">
+        <nav className="container-fresh flex items-center justify-between h-16 px-3 sm:px-4 md:px-6 lg:px-8">
           {/* Logo */}
           <div className="flex items-center gap-6">
             <Link
               href="/"
-              className={`font-sans text-2xl font-bold tracking-tight transition-colors text-amber-200`}
+              className={`font-sans text-2xl font-bold tracking-tight transition-colors text-amber-200 inline-flex items-center gap-2`}
             >
+              <Image
+                src="/favicon-32x32.png"
+                alt="Fresh logo"
+                width={22} 
+                height={22}
+                className="inline-block"
+                unoptimized
+              />
               FRESH.
             </Link>
             {/* Language selector — desktop */}
@@ -124,7 +133,7 @@ export function Navbar() {
           </ul>
 
           {/* Right side actions */}
-          <div className="flex items-center gap-3 bg-white rounded-full pr-2 pl-1 py-1 shadow-lg">
+          <div className="flex items-center gap-2 sm:gap-3 bg-white rounded-full pr-2 pl-1 py-1 shadow-lg">
 
             {/* Cart */}
             <button
@@ -161,7 +170,7 @@ export function Navbar() {
             {/* Hamburger — mobile */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className={`md:hidden p-1.5 rounded-full transition-colors cursor-pointer text-white hover:bg-white/10`}
+              className={`md:hidden p-1.5 rounded-full transition-colors cursor-pointer text-black hover:bg-white/10`}
               aria-label="Toggle mobile menu"
               aria-expanded={isMobileMenuOpen}
             >

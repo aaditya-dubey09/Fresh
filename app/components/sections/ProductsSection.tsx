@@ -9,9 +9,9 @@ const DISPLAYED_PRODUCTS = PRODUCTS.slice(0, 3);
 
 export function ProductsSection() {
   return (
-    <section id="products" className="relative overflow-hidden">
+    <section id="products" className="relative overflow-x-hidden">
       {/* ── Section header ── */}
-      <div className="container-fresh pt-20">
+      <div className="container-fresh px-4 md:px-6 pt-12 md:pt-20">
         <motion.div
           initial="hidden"
           whileInView="visible"
@@ -21,8 +21,8 @@ export function ProductsSection() {
               - Used flex-wrap for mobile so it doesn't clip.
               - Kept the "sandwich" look with the Strawberry between text.
           */}
-          <div className="flex flex-wrap items-center justify-start gap-y-8 md:gap-2">
-            <h2 className="text-4xl md:text-5xl font-bold text-lime-950/90 leading-tight whitespace-nowrap">
+          <div className="flex flex-wrap items-center justify-start gap-y-6 md:gap-y-8 md:gap-2">
+            <h2 className="text-4xl md:text-5xl font-bold text-lime-950/90 leading-tight">
               Modern Body{" "}
             </h2>
 
@@ -32,7 +32,7 @@ export function ProductsSection() {
                 alt="Fresh strawberry"
                 width={100}
                 height={100}
-                className="object-contain translate-y-1 drop-shadow-lg w-16 md:w-[100px]"
+                className="object-contain translate-y-1 drop-shadow-lg w-16 h-auto md:w-[100px]"
               />
               <p className="text-lime-900 max-w-60 text-center text-xs md:text-sm mt-2">
                 <span className="font-semibold">Sweet strawberries</span>
@@ -41,7 +41,7 @@ export function ProductsSection() {
               </p>
             </div>
 
-            <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-text-dark)] leading-tight whitespace-nowrap">
+            <h2 className="text-4xl md:text-5xl font-bold text-[var(--color-text-dark)] leading-tight">
               <span className="text-lime-950/90">
                 Immune Formulation
               </span>
@@ -72,7 +72,7 @@ export function ProductsSection() {
         </motion.div>
 
         {/* The Product Grid */}
-        <div className="absolute inset-0 flex items-center justify-center z-10 px-4">
+        <div className="absolute inset-0 flex items-start justify-center z-10 px-4 pt-6 md:pt-10">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-0 w-full max-w-6xl bg-white p-4 md:p-4 rounded-3xl shadow-[0_0_30px_20px_rgba(0,0,0,0.1)]">
             {DISPLAYED_PRODUCTS.map((product, i) => (
               <ProductCard key={product.id} product={product} index={i} />
@@ -86,7 +86,7 @@ export function ProductsSection() {
         */}
         <div
           aria-hidden="true"
-          className="h-[600px] sm:h-[400px] md:h-[clamp(20rem,28vw,32rem)]"
+          className="h-[760px] sm:h-[540px] md:h-[clamp(24rem,34vw,40rem)]"
         />
       </div>
     </section>

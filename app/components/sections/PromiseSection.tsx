@@ -33,7 +33,7 @@ export function PromiseSection() {
               txt3="this is extraordinary"
             />
 
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pt-4 border-t border-black/5 z-1">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-8 pt-4 border-t border-black/5 z-1">
               <motion.div
                 className="flex flex-wrap gap-3"
                 initial={{ opacity: 0, y: 16 }}
@@ -55,18 +55,18 @@ export function PromiseSection() {
               </motion.div>
 
               <motion.div
-                className="flex items-center gap-3 shrink-0"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3 shrink-0 w-full md:w-auto"
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.15 }}
               >
-                <button className="rounded-full px-3 py-2 border border-black hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer text-sm inline-flex items-center gap-2">
+                <button className="rounded-full px-3 py-2 border border-black hover:bg-black hover:text-white transition-colors duration-200 cursor-pointer text-sm inline-flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-start">
                   Track Order <ArrowUpRight className="w-4 h-4" />
                 </button>
                 <Link
                   href="#products"
-                  className="rounded-full px-3 py-2 transition-colors duration-200 cursor-pointer border border-amber-500 hover:border-amber-600 text-white bg-amber-500 hover:bg-amber-600 text-sm inline-flex items-center gap-2"
+                  className="rounded-full px-3 py-2 transition-colors duration-200 cursor-pointer border border-amber-500 hover:border-amber-600 text-white bg-amber-500 hover:bg-amber-600 text-sm inline-flex items-center gap-2 w-full sm:w-auto justify-center sm:justify-start"
                 >
                   Shop Now <ArrowUpRight className="w-4 h-4" />
                 </Link>

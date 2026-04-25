@@ -12,10 +12,7 @@ export function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [images, setImages] = useState<HTMLImageElement[]>([]);
   const frameCount = 191;
-
-  // fallback image for the hero bg
-  const fallbackImage = new window.Image();
-  fallbackImage.src = "/images/hero-bg.png";
+  const fallbackImageSrc = "/images/hero-bg.png";
 
   // 1. Preload frames IMMEDIATELY - no loading state
   useEffect(() => {
@@ -126,6 +123,10 @@ export function HeroSection() {
         renderFrame(frameIndex);
       },
     });
+
+    return () => {
+      scrollTrigger.kill();
+    };
   }, { dependencies: [images], scope: sectionRef });
 
   return (
@@ -143,11 +144,11 @@ export function HeroSection() {
       {/* Fallback Image */}
       <div
         className="absolute inset-0 -z-1 h-full w-full bg-cover bg-center bg-no-repeat [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
-        style={{ backgroundImage: `url(${fallbackImage.src})` }}
+        style={{ backgroundImage: `url(${fallbackImageSrc})` }}
       />
 
       {/* ── Content Layer ── */}
-      <div className="container-fresh relative z-20 flex h-screen items-center">
+      <div className="container-fresh relative z-20 flex h-screen items-center px-4 md:px-6">
 
         {/* Left Side Info */}
         <div className="max-w-md text-white">

@@ -75,7 +75,7 @@ export function OrdinaryFruitSection() {
           className="relative overflow-hidden shadow-2xl z-10"
           style={{ aspectRatio: "16/8", willChange: "width, border-radius" }}
         >
-          <div ref={innerImageRef} className="w-full h-full will-change-transform">
+          <div ref={innerImageRef} className="relative w-full h-full will-change-transform">
             <Image
               src="/images/person-holding-fruits.png?v=20260421"
               alt="Person holding fresh organic fruits"
@@ -90,17 +90,17 @@ export function OrdinaryFruitSection() {
       </div>
 
       {/* Bottom Content */}
-      <div className="container-fresh px-4 md:px-6 mt-20">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 md:gap-14">
+      <div className="container-fresh px-4 md:px-6 mt-12 md:mt-20">
+        <div className="flex flex-col gap-4 md:gap-0 md:flex-row items-start md:items-center justify-between md:gap-8 lg:gap-14">
           <h2 className="text-[#1b3617] font-bold text-lg shrink-0 uppercase tracking-widest">
             Gummies Health
           </h2>
 
-          <div className="flex flex-wrap items-center gap-3 flex-1">
+          <div className="flex flex-wrap items-center gap-2 md:gap-3 flex-1">
             {TICKER_ITEMS.slice(0, 5).map((item) => (
               <div
                 key={item.label}
-                className="flex items-center gap-2 text-[13px] text-gray-500 bg-stone-50 px-5 py-2.5 rounded-full font-medium"
+                className="flex items-center gap-2 text-[11px] md:text-[13px] text-gray-500 bg-stone-50 px-3 md:px-5 py-2 md:py-2.5 rounded-full font-medium"
               >
                 <span>{item.emoji}</span>
                 <span>{item.label}</span>
@@ -108,8 +108,8 @@ export function OrdinaryFruitSection() {
             ))}
           </div>
 
-          <button className="w-14 h-14 rounded-full border border-black/10 hover:bg-[#1b3617] hover:text-white flex items-center justify-center transition-all cursor-pointer">
-            <ArrowUpRight className="w-6 h-6" />
+          <button className="w-12 h-12 md:w-14 md:h-14 rounded-full border border-black/10 hover:bg-[#1b3617] hover:text-white flex items-center justify-center transition-all cursor-pointer shrink-0">
+            <ArrowUpRight className="w-5 md:w-6 h-5 md:h-6" />
           </button>
         </div>
       </div>

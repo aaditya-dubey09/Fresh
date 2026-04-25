@@ -14,16 +14,16 @@ import { useEffect, useMemo, useState } from "react";
 
 export default function Home() {
   const [activeSection, setActiveSection] = useState("hero");
-  
-    const SECTIONS = useMemo(() => [
-      { id: "hero", label: "Home" },
-      { id: "products", label: "Products" },
-      { id: "freshness", label: "Freshness" },
-      { id: "ordinary-fruit", label: "Ordinary Fruits" },
-      { id: "promise", label: "Promise" },
-      { id: "circle", label: "Top Products" },
-    ], [])
-  
+
+  const SECTIONS = useMemo(() => [
+    { id: "hero", label: "Home" },
+    { id: "products", label: "Products" },
+    { id: "freshness", label: "Freshness" },
+    { id: "ordinary-fruit", label: "Ordinary Fruits" },
+    { id: "promise", label: "Promise" },
+    { id: "circle", label: "Top Products" },
+  ], [])
+
   useEffect(() => {
     // Using a slight delay to ensure Hero canvas/images are ready
     const timer = setTimeout(() => {
@@ -47,13 +47,14 @@ export default function Home() {
 
     return () => clearTimeout(timer);
   }, [SECTIONS]);
-  
-    const scrollTo = (id: string) => {
-      gsap.to(window, {
-        duration: 1,
-        scrollTo: { y: `#${id}`, autoKill: false },
-      });
-    };
+
+  const scrollTo = (id: string) => {
+    if (typeof window === "undefined") return;
+    gsap.to(window, {
+      duration: 1,
+      scrollTo: { y: `#${id}`, autoKill: false },
+    });
+  };
   return (
     <>
       <Navbar />
@@ -91,7 +92,7 @@ export default function Home() {
       <FreshnessSection />
       <OrdinaryFruitSection />
       <PromiseSection />
-      <div className="min-h-screen relative flex items-center justify-center overflow-hidden pb-15">
+      <div className="min-h-screen relative flex items-center justify-center overflow-x-clip overflow-y-visible pb-15">
         <div className='bg-gradient-to-b from-amber-600/50 h-full w-full absolute top-0 left-0 rounded-b-full' />
         <motion.div
           className="absolute select-none pointer-events-none text-[var(--color-fresh-cream)]"

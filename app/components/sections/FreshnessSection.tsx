@@ -65,8 +65,8 @@ export function FreshnessSection() {
                     <button
                       key={filter}
                       className={`text-[11px] font-black uppercase tracking-wider px-6 py-2.5 rounded-xl transition-all ${current.filter === filter
-                          ? "bg-white text-[var(--color-fresh-green)] shadow-sm"
-                          : "text-gray-400 hover:text-gray-600"
+                        ? "bg-white text-[var(--color-fresh-green)] shadow-sm"
+                        : "text-gray-400 hover:text-gray-600"
                         }`}
                     >
                       {filter}
@@ -141,7 +141,7 @@ export function FreshnessSection() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
-              className="relative min-h-[500px]"
+              className="relative min-h-[300px] sm:min-h-[400px] md:min-h-[500px]"
             >
               <div className="rounded-[2.5rem] overflow-hidden h-full relative border-4 border-[#fdf9f0]">
                 <AnimatePresence mode="wait">
