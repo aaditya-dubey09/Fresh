@@ -51,10 +51,10 @@ export function ProductsSection() {
       </div>
 
       {/* ── Watermark and Grid Container ── */}
-      <div className="relative mt-12 md:mt-0">
+      <div className="relative mt-12 md:mt-0 overflow-hidden">
         {/* The FRESH Watermark */}
         <motion.div
-          className="text-right pr-10 md:pr-40 pb-20 md:pb-54 select-none pointer-events-none"
+          className="relative z-0 flex justify-end pr-10 md:pr-40 select-none pointer-events-none"
           initial={{ opacity: 0, scale: 0.9 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -72,22 +72,13 @@ export function ProductsSection() {
         </motion.div>
 
         {/* The Product Grid */}
-        <div className="absolute inset-0 flex items-start justify-center z-10 px-4 pt-6 md:pt-10">
+        <div className="relative z-10 flex justify-center px-4 pb-12 md:-translate-y-22">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-0 w-full max-w-6xl bg-white p-4 md:p-4 rounded-3xl shadow-[0_0_30px_20px_rgba(0,0,0,0.1)]">
             {DISPLAYED_PRODUCTS.map((product, i) => (
               <ProductCard key={product.id} product={product} index={i} />
             ))}
           </div>
         </div>
-
-        {/* Dynamic Spacer: 
-            Ensures the section has height so the absolute grid 
-            doesn't flow into the next section on the page.
-        */}
-        <div
-          aria-hidden="true"
-          className="h-[760px] sm:h-[540px] md:h-[clamp(24rem,34vw,40rem)]"
-        />
       </div>
     </section>
   );

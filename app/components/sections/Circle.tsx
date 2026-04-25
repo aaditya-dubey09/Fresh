@@ -94,14 +94,15 @@ const Circle = () => {
                 className='relative w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full flex items-center justify-center cursor-grab active:cursor-grabbing hover:shadow-[0_0_40px_rgba(0,0,0,0.5)] bg-cover bg-center transition-all duration-300'
             >
                 <div
-                    className='text-center p-6 pointer-events-none select-none bg-radial from-black/70 to-transparent w-full h-full flex flex-col items-center justify-center transition-all duration-300 rounded-full'
+                    className='text-center p-6 bg-radial from-black/70 to-transparent w-full h-full flex flex-col items-center justify-center transition-all duration-300 rounded-full'
                 >
-                    <AnimatePresence mode='wait'>
+                    <div className='text-center p-6 w-full h-full flex flex-col items-center justify-center transition-all duration-300 rounded-full'>
                         <motion.div
                             key={currentContent.title}
                             initial={{ opacity: 0, y: 5 }}
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -5 }}
+                            transition={{ duration: 0.2 }}
                         >
                             <div className=''>
                                 <h2 className='text-lg font-black text-amber-600 uppercase tracking-[0.2em]'>
@@ -115,7 +116,7 @@ const Circle = () => {
                                 </p>
                             </div>
                         </motion.div>
-                    </AnimatePresence>
+                    </div>
                 </div>
 
                 {/* ORBITAL MODE (Only shows before elements fall) */}
@@ -125,7 +126,7 @@ const Circle = () => {
                             initial={{ opacity: 0, scale: 0.8 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 1.1 }}
-                            className='absolute inset-0 pointer-events-none'
+                            className='absolute inset-0'
                         >
                             {items.map((item) => (
                                 <div
@@ -179,9 +180,13 @@ const Circle = () => {
 
                                     <motion.div
                                         whileHover={{ y: -10, scale: 1.05 }}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            console.log('Div clicked:', item.id);
+                                            setActiveId(item.id);
+                                        }}
                                         onMouseEnter={() => setHoverId(item.id)}
                                         onMouseLeave={() => setHoverId(null)}
-                                        onClick={() => setActiveId(item.id)}
                                         style={{ backgroundImage: `url(${item.img})` }}
                                         className='relative bg-cover bg-center rounded-t-full overflow-hidden [mask-image:linear-gradient(to_bottom,black_70%,transparent_100%)]'
                                     >

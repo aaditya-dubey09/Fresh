@@ -33,7 +33,7 @@ export function FreshnessSection() {
   const current = TESTIMONIALS[activeIndex];
 
   return (
-    <section id="freshness" className="bg-[var(--color-fresh-cream)] overflow-hidden">
+    <section id="freshness" className="overflow-hidden">
       <div className="container-fresh px-4 md:px-6">
         <SectionHeader
           tag="Fresh Fruits"
