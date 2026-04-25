@@ -1,25 +1,7 @@
 'use client'
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useMotionValue } from 'framer-motion';
-
-interface Planet {
-    id: number;
-    img: string;
-    title: string;
-    desc?: string;
-    angle: number;
-}
-
-const items: Planet[] = [
-    { id: 1, img: '/images/products/ad-1.webp', title: 'Neptune', desc: 'The Red Planet', angle: 0 },
-    { id: 2, img: '/images/products/ad-5.webp', title: 'Uranus', desc: 'The Giant Planet', angle: 45 },
-    { id: 3, img: '/images/products/ad-3.webp', title: 'Saturn', desc: 'The Ringed Planet', angle: 90 },
-    { id: 4, img: '/images/products/ad-7.webp', title: 'Jupiter', desc: 'The Windy Planet', angle: 135 },
-    { id: 5, img: '/images/products/ad-2.avif', title: 'Mars', desc: 'The Hottest Planet', angle: 180 },
-    { id: 6, img: '/images/products/ad-6.webp', title: 'Earth', desc: 'The Closest Planet', angle: 270 },
-    { id: 7, img: '/images/products/ad-4.avif', title: 'Venus', desc: 'The Hottest Planet', angle: 225 },
-    { id: 8, img: '/images/products/ad-8.jpeg', title: 'Mercury', desc: 'The Blue Planet', angle: 315 },
-];
+import { items } from '@/lib/data/products';
 
 const Circle = () => {
     const [activeId, setActiveId] = useState<number | null>(null);
@@ -39,8 +21,8 @@ const Circle = () => {
     const displayedId = hoverId || activeId;
     const currentContent = items.find(item => item.id === displayedId) || {
         img: '/images/products/placeholder.png',
-        title: 'The System',
-        desc: 'Drag to explore'
+        title: 'Explore',
+        desc: 'Drag the circle to discover more'
     };
 
     const handleDrag = () => {
@@ -66,6 +48,9 @@ const Circle = () => {
     return (
         <section
             ref={sectionRef}
+            id='circle'
+            onClick={() => setActiveId(null)}
+            onMouseLeave={() => setHoverId(null)}
             className='relative min-h-screen flex items-center justify-center overflow-visible py-45'
         >
             {/* CIRCLE */}
@@ -95,11 +80,14 @@ const Circle = () => {
                             exit={{ opacity: 0, y: -5 }}
                         >
                             <div className=''>
-                                <h2 className='text-lg font-black text-amber-500 uppercase tracking-[0.2em]'>
+                                <h2 className='text-lg font-black text-amber-600 uppercase tracking-[0.2em]'>
                                     {currentContent.title}
                                 </h2>
                                 <p className='text-md text-amber-500/80 mt-2'>
                                     {currentContent.desc}
+                                </p>
+                                <p className='text-md text-amber-500/80 mt-2'>
+                                    {currentContent?.price ? `$${currentContent?.price}/-` : ''}
                                 </p>
                             </div>
                         </motion.div>

@@ -5,7 +5,7 @@ import { FaXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
     return (
-        <div className="relative min-h-[280px] h-full grid grid-cols-2 rounded-2xl bg-[#292419] overflow-hidden">
+        <div className="relative min-h-[280px] h-full grid grid-cols-2 rounded-2xl bg-[#292419] overflow-hidden z-99">
             <div className='flex flex-row justify-between items-start h-full w-full p-8'>
                 <div className='flex flex-col gap-10 items-start justify-between w-full h-full'>
                     <div className='flex flex-col gap-5 items-start justify-center w-full'>

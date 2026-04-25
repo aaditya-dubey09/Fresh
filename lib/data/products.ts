@@ -20,6 +20,82 @@ export interface Product {
   tags: string[];
 }
 
+interface Drinks {
+  id: number;
+  img: string;
+  title: string;
+  desc: string;
+  angle: number;
+  price?: number;
+}
+
+export const items: Drinks[] = [
+  {
+    id: 1,
+    img: '/images/products/ad-1.webp',
+    title: 'Moi Poppins',
+    desc: 'Boba Mango',
+    angle: 0,
+    price: 4.99
+  },
+  {
+    id: 2,
+    img: '/images/products/ad-5.webp',
+    title: 'Rio',
+    desc: 'Pineapple Juice',
+    angle: 45,
+    price: 5.49
+  },
+  {
+    id: 3,
+    img: '/images/products/ad-3.webp',
+    title: 'Moi Poppins',
+    desc: 'Boba Peach',
+    angle: 90,
+    price: 6.29
+  },
+  {
+    id: 4,
+    img: '/images/products/ad-7.webp',
+    title: 'Paper Boat',
+    desc: 'Mango Flavored Drink with a Hint of Cardamom',
+    angle: 135,
+    price: 4.99
+  },
+  {
+    id: 5,
+    img: '/images/products/ad-2.avif',
+    title: 'Moi Poppins',
+    desc: 'Boba Grapes with Popping Boba',
+    angle: 180,
+    price: 5.99
+  },
+  {
+    id: 6,
+    img: '/images/products/ad-6.webp',
+    title: 'Filter',
+    desc: '100% Juice • No Additives',
+    angle: 270,
+    price: 4.02
+  },
+  {
+    id: 7,
+    img: '/images/products/ad-4.avif',
+    title: 'Mot Soi',
+    desc: 'Popping Boba Strawberry',
+    angle: 225,
+    price: 6.49
+  },
+  {
+    id: 8,
+    img: '/images/products/ad-8.jpeg',
+    title: 'Refresh',
+    desc: 'Lemonade with a Twist',
+    angle: 315,
+    price: 5.29
+  },
+];
+
 const IMAGE_CACHE_BUSTER = "20260421";
 
 export const PRODUCTS: Product[] = [

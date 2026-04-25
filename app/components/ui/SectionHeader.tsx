@@ -4,7 +4,7 @@ import Image from "next/image";
 
 export const SectionHeader = ({tag, txt1, txt2, txt3}: { tag: string; txt1: string; txt2: string; txt3: string }) => {
     return (
-        <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-32">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-12 z-1 lg:gap-32">
             <motion.span
                 className="section-eyebrow bg-gradient-to-t from-[#2d5a27]/15 to-transparent w-fit shrink-0"
                 initial={{ opacity: 0, y: 12 }}

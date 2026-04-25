@@ -28,7 +28,15 @@ export function Navbar() {
   const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const cartItemCount = useCartStore((state) => state.getTotalItems());
 
-  // 4520px is the scroll position where the hero canvas animation ends and the hero section almost completes, so we start the navbar transition around there.
+  const [isScrolled, setIsScrolled] = useState(false);
+  useEffect(() => {
+    const handleScroll = () => {
+      const threshold = window.innerHeight * 2.8;
+      setIsScrolled(window.scrollY > threshold);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Close mobile menu on resize to desktop
   useEffect(() => {
@@ -42,7 +50,7 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`absolute inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 `}
+        className={`${isScrolled ? 'absolute' : 'fixed'} inset-x-0 top-0 z-50 bg-transparent transition-all duration-300 `}
       >
         <nav className="container-fresh flex items-center justify-between h-16">
           {/* Logo */}

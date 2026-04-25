@@ -144,6 +144,20 @@ body {
   }
 }
 
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* ─── Animations ─────────────────────────────────────────────────── */
+.animate-float-gentle {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
 .animate-leaf {
   animation: leaf-sway 4s ease-in-out infinite;
 }
@@ -173,7 +187,7 @@ body {
     letter-spacing: -0.05em;
     user-select: none;
     pointer-events: none;
-    -webkit-text-stroke: #192928 1px;
+    -webkit-text-stroke: #292319 5px;
     text-shadow: none;
     opacity: 0.1;
     }

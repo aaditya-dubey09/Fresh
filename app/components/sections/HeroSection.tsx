@@ -4,11 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ShoppingBag, ChevronRight, CornerDownRight } from "lucide-react";
 import { motion } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(ScrollTrigger);
+import { ScrollTrigger } from "@/lib/gsap_setup";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -121,19 +118,15 @@ export function HeroSection() {
     const scrollTrigger = ScrollTrigger.create({
       trigger: sectionRef.current,
       start: "top top",
-      end: "bottom top",
+      end: "+=200%",
+      pin: true,
       scrub: true,
       onUpdate: (self) => {
-        const progress = self.progress;
-        const frameIndex = Math.round((1 - progress) * frameCount);
+        const frameIndex = Math.round((1 - self.progress) * frameCount);
         renderFrame(frameIndex);
       },
     });
-
-    return () => {
-      scrollTrigger.kill();
-    };
-  }, [images]);
+  }, { dependencies: [images], scope: sectionRef });
 
   return (
     <section
@@ -149,7 +142,7 @@ export function HeroSection() {
 
       {/* Fallback Image */}
       <div
-        className="absolute inset-0 -z-1 h-full w-full bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 -z-1 h-full w-full bg-cover bg-center bg-no-repeat [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
         style={{ backgroundImage: `url(${fallbackImage.src})` }}
       />
 
@@ -197,14 +190,6 @@ export function HeroSection() {
 
         {/* Center/Right Placeholder for Balance */}
         <div className="flex-1" />
-
-        {/* Scroll Indicator */}
-        <div className="hidden flex-col items-center gap-4 md:flex">
-          <span className="text-[10px] uppercase tracking-widest text-white/70 [writing-mode:vertical-lr]">
-            Scroll to Explore
-          </span>
-          <div className="h-20 w-px bg-gradient-to-b from-white/50 to-transparent" />
-        </div>
       </div>
     </section>
   );

@@ -33,7 +33,7 @@ export function PromiseSection() {
               txt3="this is extraordinary"
             />
 
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pt-4 border-t border-black/5">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pt-4 border-t border-black/5 z-1">
               <motion.div
                 className="flex flex-wrap gap-3"
                 initial={{ opacity: 0, y: 16 }}
